@@ -867,6 +867,13 @@ ping -n 18 <手机新IP>          # 期望 <1ms
 
 ![async flocking](sim/figure.png)
 
+### 两份文档（2026-11-29）
+
+- [实验报告](docs/report-async-inference.pdf)（12 页，14 组实验）：在一台笔记本上把模型切成四段、删掉调度器，测它什么时候比单机快、什么时候慢、掉线会不会全停。包括切分扫描、定时器拆解、真 TCP、四进程并行、传输精度、低秩压缩、组合提升。
+- [相关工作综述](docs/survey-distributed-inference.pdf)（4 页）：把"模型拆到多台机器"按系统（Petals/exo/DaisyChain）、通信压缩（PowerSGD/激活压缩）、拆分计算（Neurosurgeon/SLICER）三条分支理一遍，附对照表与"他们停在哪"。
+
+**报告里最反直觉的三条**：①切分数每翻倍，吞吐减半——天花板由往返次数定；②f16 传输有 6.2% 的序列在第 0 个 token 就分歧，误差不是慢慢累积的；③千兆 LAN 上压缩激活反而更慢——压缩省字节，不省往返。
+
 ---
 
 ## 联系
